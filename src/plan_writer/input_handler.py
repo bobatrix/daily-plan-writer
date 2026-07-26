@@ -47,22 +47,26 @@ def choose_mode(mode_list: list[Mode]) -> Mode:
         print(f"{len(mode_list)}. Create Mode")
         if mode_list:
             print(f"{len(mode_list) + 1}. Delete Mode")
+        try:
+            mode_choice = int(input("choose mode: "))
+            if mode_choice == len(mode_list):
+                mode_list.append(create_mode())
 
-        mode_choice = int(input("choose mode: "))
-
-        if mode_choice == len(mode_list):
-            mode_list.append(create_mode())
-
-        elif mode_choice == len(mode_list) + 1:
-            if mode_list:
-                remove_mode(mode_list)
+            elif mode_choice == len(mode_list) + 1:
+                if mode_list:
+                    remove_mode(mode_list)
+                else:
+                    print("invalid choice")
+            elif 0 <= mode_choice < len(mode_list):
+                print(f"You have chosen {mode_list[mode_choice].mode_name}")
+                return mode_list[mode_choice]
             else:
                 print("invalid choice")
-        elif 0 <= mode_choice < len(mode_list):
-            print(f"You have chosen {mode_list[mode_choice].mode_name}")
-            return mode_list[mode_choice]
-        else:
+
+        except ValueError:
             print("invalid choice")
+
+
 
 
 def choose_subject(subject_list: list[Subject]) -> Subject:
@@ -73,19 +77,22 @@ def choose_subject(subject_list: list[Subject]) -> Subject:
         print(f"{len(subject_list)}. Create Subject")
         if subject_list:
             print(f"{len(subject_list) + 1}. Delete Subject")
-        subject_choice = int(input("choose subject: "))
-        if subject_choice == len(subject_list):
-            subject_list.append(create_subject())
-        elif subject_choice == len(subject_list) + 1:
-            if subject_list:
-                remove_subject(subject_list)
+        try:
+            subject_choice = int(input("choose subject: "))
+            if subject_choice == len(subject_list):
+                subject_list.append(create_subject())
+            elif subject_choice == len(subject_list) + 1:
+                if subject_list:
+                    remove_subject(subject_list)
+                else:
+                    print("invalid choice")
+            elif 0 <= subject_choice < len(subject_list):
+                print(f"You have chosen {subject_list[subject_choice].subject_name}")
+                return subject_list[subject_choice]
+
             else:
                 print("invalid choice")
-        elif 0 <= subject_choice < len(subject_list):
-            print(f"You have chosen {subject_list[subject_choice].subject_name}")
-            return subject_list[subject_choice]
-
-        else:
+        except ValueError:
             print("invalid choice")
 
 

@@ -1,7 +1,7 @@
 from models import *
 
 
-def mode_to_text(mode: Mode) -> str:
+def mode_to_markdown(mode: Mode) -> str:
     output = ""
     output += "## " + mode.mode_name
     output += "\n"
@@ -12,9 +12,11 @@ def mode_to_text(mode: Mode) -> str:
                 for task in subject.get_task_list():
                     output += "> * [ ] " + task + "\n"
                 output += "\n"
+            else:
+                continue
         output += "---\n"
     else:
-        raise "No subject list"
+        raise AttributeError("Subject list is empty")
     return output
 
 # # Test program IGNORE
