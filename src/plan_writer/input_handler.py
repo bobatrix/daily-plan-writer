@@ -1,10 +1,12 @@
 from models import Mode, Subject
 
 
-def create_mode() -> Mode:
-    mode_name = input("Enter Mode name: ")
+def create_mode(mode_list: list[Mode], mode_name:str = "") -> list[Mode]:
+    while not mode_name:
+        mode_name = input("Enter Mode name: ")
     mode = Mode(mode_name)
-    return mode
+    mode_list.append(mode)
+    return mode_list
 
 
 def remove_mode(mode_list: list[Mode]) -> None:
@@ -14,10 +16,12 @@ def remove_mode(mode_list: list[Mode]) -> None:
     mode_list.remove(mode_list[mode_choice])
 
 
-def create_subject() -> Subject:
-    subject_name = input("enter the subject: ")
+def create_subject(subject_list: list[Subject], subject_name:str = "") -> list[Subject]:
+    while not subject_name:
+        subject_name = input("enter the subject: ")
     subject = Subject(subject_name)
-    return subject
+    subject_list.append(subject)
+    return subject_list
 
 
 def remove_subject(subject_list: list[Subject]) -> None:
@@ -50,7 +54,7 @@ def choose_mode(mode_list: list[Mode]) -> Mode:
         try:
             mode_choice = int(input("choose mode: "))
             if mode_choice == len(mode_list):
-                mode_list.append(create_mode())
+                mode_list = create_mode(mode_list)
 
             elif mode_choice == len(mode_list) + 1:
                 if mode_list:
@@ -80,7 +84,7 @@ def choose_subject(subject_list: list[Subject]) -> Subject:
         try:
             subject_choice = int(input("choose subject: "))
             if subject_choice == len(subject_list):
-                subject_list.append(create_subject())
+                subject_list = create_subject(subject_list)
             elif subject_choice == len(subject_list) + 1:
                 if subject_list:
                     remove_subject(subject_list)
