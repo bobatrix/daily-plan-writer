@@ -10,6 +10,7 @@ day_number = int(input("Enter the day number: "))
 md_file = init_file(day_number)
 
 ready_to_format = False
+auto_add_reflection = False
 
 while not ready_to_format:
 
@@ -26,6 +27,8 @@ while not ready_to_format:
                 print(mode_to_markdown(mode))
             except AttributeError("Subject list is empty"):
                 print(f"{mode.mode_name} has no subjects")
+        if input("Auto add reflection tasks? (y/n): ").lower() == "y":
+            auto_add_reflection = True
 
         if input("Create File? (y/n): ").lower() == "y":
             ready_to_format = True
@@ -36,7 +39,7 @@ markdown_text = ""
 for mode in mode_list:
     markdown_text += mode_to_markdown(mode)
 
-file_writer(md_file, markdown_text)
+file_writer(md_file, markdown_text, auto_add_reflection)
 
 source = Path(md_file.file_name)
 destination = "/home/raphael/Documents/Work/Planning/DayPlans/" + md_file.file_name
