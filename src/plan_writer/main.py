@@ -1,7 +1,7 @@
 import shutil
 from pathlib import Path
 from src.plan_writer.input_handler import *
-from src.plan_writer.file_handler import init_file
+from src.plan_writer.file_handler import init_file, file_writer
 from src.plan_writer.formatter import mode_to_markdown
 
 mode_list = []
@@ -36,8 +36,7 @@ markdown_text = ""
 for mode in mode_list:
     markdown_text += mode_to_markdown(mode)
 
-md_file.write(markdown_text)
-md_file.create_md_file()
+file_writer(md_file, markdown_text)
 
 source = Path(md_file.file_name)
 destination = "/home/raphael/Documents/Work/Planning/DayPlans/" + md_file.file_name

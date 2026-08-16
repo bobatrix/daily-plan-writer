@@ -13,7 +13,7 @@ def init_file(day_number: int) -> MdUtils:
     return mdFile
 
 
-def file_writer(mdFile: MdUtils, content: str) -> MdUtils:
+def file_writer(mdFile: MdUtils, content: str):
     mdFile.write(content)
     reflection_mode = """
     
@@ -23,7 +23,6 @@ def file_writer(mdFile: MdUtils, content: str) -> MdUtils:
 > * [ ] Plan """ + day_name
     mdFile.write(reflection_mode)
     mdFile.create_md_file()
-    return mdFile
 
 # file = init_file(3)
 # file_writer(file, "> ### Python\n>\n> * [ ] Continue with something")
